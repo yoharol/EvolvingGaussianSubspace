@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evolving-gaussian-subspace"
+version = "0.1.0"
+description = "Physics-based deformation reconstruction and material identification with adaptive Gaussian PoU subspaces."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "torch>=2.1",
+    "warp-lang>=1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["evolving_subspace*"]
