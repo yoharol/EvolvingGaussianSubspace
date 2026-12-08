@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights</title>
+  <meta name="description" content="Project page for Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights, code, and PokeRTrace visual-force benchmark." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <h1 class="title">
+        Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights
+      </h1>
+
+      <div class="authors">
+        <span class="author-item"><a href="https://yoharol.github.io/pages/myself" target="_blank" rel="noopener">Yuhan Wu</a><sup>1*</sup></span>
+        <span class="author-item"><a href="https://ruihangao.github.io/" target="_blank" rel="noopener">Ruihan Gao</a><sup>2*</sup></span>
+        <span class="author-item">Yiyi Cai<sup>3</sup></span>
+        <span class="author-item"><a href="https://www.cs.cmu.edu/~minchenl/" target="_blank" rel="noopener">Minchen Li</a><sup>2</sup></span>
+        <span class="author-item"><a href="https://cgenglab.github.io/en/" target="_blank" rel="noopener">Nobuyuki Umetani</a><sup>1</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup>The University of Tokyo</span>
+        <span><sup>2</sup>Carnegie Mellon University</span>
+        <span><sup>3</sup>Institute of Science Tokyo</span>
+      </div>
+
+      <div class="notes">
+        <sup>*</sup>Equal contribution.
+      </div>
+
+      <div class="links">
+        <a class="btn" href="https://github.com/yoharol/EvolvingGaussianSubspace" target="_blank" rel="noopener">GitHub Code</a>
+        <a class="btn" href="https://drive.google.com/drive/folders/1i8eJRHfBbFce9A62BIUmxCek6Dld9FmM" target="_blank" rel="noopener">PokeRTrace Dataset</a>
+        <a class="btn btn-secondary" href="https://drive.google.com/uc?id=1y6jEYZSY1E2aYc5pkjK8ccOqeZ4IKs9G" target="_blank" rel="noopener">Demo Bundle (29.4 MiB)</a>
+        <a class="btn btn-secondary" href="#video">Supplemental Video</a>
+        <a class="btn btn-secondary" href="#bibtex">BibTeX</a>
+        <span class="btn btn-disabled" title="Link will be added once posted on arXiv">arXiv (Coming Soon)</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="figure-card">
+          <img src="assets/teaser.png" alt="Teaser showing visual/force tracking, adaptive subspace material estimation, and predictive simulation" />
+          <p class="caption">
+            <strong>Evolving Gaussian Subspace</strong> reconstructs predictive models of deformable objects from visual and force observations.
+            (a) As the probe indents the object, we track surface markers and measure the reaction force on the probe.
+            (b) We estimate material parameters in a Gaussian deformation subspace adapted to each observed frame. The initial and optimized deformations show how the estimated parameters localize the response around the probe.
+            (c) With these parameters, we predict deformations under new controls and compare simulations (bottom) with corresponding experiments (top). The upper-right photograph in (c) is from PokeFlex.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="container">
+        <h2>Supplemental Video</h2>
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="assets/teaser.png">
+            <source src="assets/supplement_video.mp4" type="video/mp4" />
+            Your browser does not support embedded HTML5 video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="abstract">
+      <div class="container">
+        <h2>Abstract</h2>
+        <div class="prose">
+          <p>
+            Inferring material parameters of deformable objects from real-world interactions requires repeated equilibrium solves and sensitivity analyses, which are expensive in full-order finite element models. We introduce Evolving Gaussian Subspace, an inverse simulation framework that adapts a low-dimensional deformation subspace to each observed frame. Within this subspace, Gaussian skinning weights blend local affine transformations to produce a smooth deformation field. By jointly optimizing the Gaussian kernels and affine transformations under the prescribed boundary condition, we adapt the skinning weights to capture localized deformations caused by probe indentation. We then hold each frame's adapted subspace fixed and estimate a shared, spatially varying material field from the observed responses. We evaluate our method on the public PokeFlex dataset and introduce PokeRTrace, a benchmark pairing visual observations with force measurements. The estimated material field predicts responses to unseen interactions and transfers directly to a full-order finite element model without refitting. Material identification with our method is approximately 30&times; faster than with the full-order finite element method.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="container">
+        <h2>Method Overview</h2>
+        <div class="figure-card">
+          <img src="assets/method_overview.png" alt="Method overview of per-interaction subspace adaptation, frozen equilibrium/adjoint solves, and material optimization" />
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Adaptive Gaussian PoU Subspace</h3>
+            <p>Each interaction adapts anisotropic Gaussian centers and log-Euclidean precisions together with local affine witnesses via residual Schur-complement Gauss&ndash;Newton, concentrating degrees of freedom near localized indentation.</p>
+          </div>
+          <div class="card">
+            <h3>2. Fast Equilibrium &amp; Exact Adjoint</h3>
+            <p>Once adapted, the kernel geometry is frozen per interaction. Material identification performs rapid mixed-precision Newton&ndash;PCG equilibrium solves and exact reduced adjoint sensitivity analyses in the compact 12<em>K</em>-DOF subspace.</p>
+          </div>
+          <div class="card">
+            <h3>3. Cross-Discretization Transfer</h3>
+            <p>Because the underlying 7-mode anisotropic Green-strain + quartic compression material field is parameterized on the continuous rest domain, identified parameters predict novel controls and transfer directly to full-order FEM without refitting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <div class="container">
+        <h2>PokeRTrace Benchmark Dataset</h2>
+        <div class="grid-2">
+          <div class="figure-card" style="margin-bottom: 0;">
+            <img src="assets/pokertrace_capture.png" alt="PokeRTrace hardware capture setup and objects" />
+            <p class="caption">
+              Three calibrated RealSense cameras observe a table-mounted deformable object alongside an AprilTag-tracked probe equipped with a XELA uSPa22 3-axis tactile sensor.
+            </p>
+          </div>
+          <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+            <h3>Real-World Visual&ndash;Force Acquisition</h3>
+            <p style="margin-bottom: 12px;">
+              <strong>PokeRTrace</strong> pairs synchronized multi-view RGB videos (3 calibrated cameras, 640&times;480), 2D surface point tracks, and calibrated 100 Hz 3-axis reaction-force logs in a unified metric frame.
+            </p>
+            <p style="margin-bottom: 12px;">
+              The public release includes <strong>8 deformable objects (14 takes)</strong>&mdash;expanding the 5 paper objects (3 with paired cross-capture takes for independent validation)&mdash;covering <code>BrownSandwich</code>, <code>CheeseBlock</code>, <code>YellowPuff</code>, <code>Octopus</code>, <code>BreadLoaf</code>, <code>Kiwi_Sitting</code>, <code>Kiwi_Lying</code>, and <code>Cow</code>.
+            </p>
+            <div class="dataset-actions">
+              <a class="btn" href="https://drive.google.com/drive/folders/1i8eJRHfBbFce9A62BIUmxCek6Dld9FmM" target="_blank" rel="noopener">Download Full Dataset (1.18 GiB)</a>
+              <a class="btn btn-secondary" href="https://drive.google.com/uc?id=1y6jEYZSY1E2aYc5pkjK8ccOqeZ4IKs9G" target="_blank" rel="noopener">Quickstart Demo Bundle (29.4 MiB)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="container">
+        <h2>Experimental Results</h2>
+
+        <div class="figure-card">
+          <img src="assets/pokertrace_results.png" alt="Cross-capture prediction and FEM transfer on PokeRTrace" />
+          <p class="caption">
+            <strong>Cross-capture prediction and FEM replay on PokeRTrace.</strong>
+            Material parameters identified from one capture are applied from rest to novel probe controls in an independent capture. Our adaptive Gaussian subspace achieves the lowest native tracking (3.60 px) and reaction-force error (9.72%), and transfers cleanly to full-order FEM without refitting (3.52 px, 8.63% force error, &Delta;<em>x</em> = 1.02 mm).
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="figure-card" style="margin-bottom: 0;">
+            <img src="assets/pokeflex_results.png" alt="Matched-material representation comparison on PokeFlex" />
+            <p class="caption">
+              <strong>Matched-material representation test on PokeFlex.</strong>
+              Holding material parameters and probe control fixed, task-adapted Gaussian kernels recover the localized indentation response and energy density of full-order FEM, outperforming task-independent Fixed Gaussian, Simplicits, FreeForm, and Vid2Sim spaces.
+            </p>
+          </div>
+          <div class="figure-card" style="margin-bottom: 0;">
+            <img src="assets/fem_speed.png" alt="Full-order inverse optimization speed comparison against refined FEM" />
+            <p class="caption">
+              <strong>Inverse optimization speed vs. full-order FEM.</strong>
+              Material updates obtained in our adaptive subspace remain effective descent directions for full-order FEM (0.946 cosine similarity at initialization) and reach an objective of ~0.036 in roughly one minute compared to ~30 minutes for strictly refined FEM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <div class="container">
+        <h2>BibTeX</h2>
+        <div class="bibtex-wrap">
+          <button class="copy-btn" type="button" onclick="copyBibtex()">Copy</button>
+          <pre id="bibtex-code">@misc{wu2026evolving,
+  title         = {Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights},
+  author        = {Wu, Yuhan and Gao, Ruihan and Cai, Yiyi and Li, Minchen and Umetani, Nobuyuki},
+  year          = {2026},
+  howpublished  = {\url{https://yoharol.github.io/EvolvingGaussianSubspace/}},
+  note          = {Code: \url{https://github.com/yoharol/EvolvingGaussianSubspace}}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="acknowledgments">
+      <div class="container">
+        <h2>Acknowledgments</h2>
+        <div class="prose" style="text-align: center;">
+          <p>
+            This work was supported by JST SPRING, Grant Number JPMJSP2108, and JST ASPIRE, Grant Number JPMJAP2401.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Evolving Gaussian Subspace &middot; Code released under the <a href="https://github.com/yoharol/EvolvingGaussianSubspace/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.
+    </div>
+  </footer>
+
+  <script>
+    function copyBibtex() {
+      const text = document.getElementById("bibtex-code").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
