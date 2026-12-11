@@ -5,7 +5,7 @@ Official reference implementation for:
 > **Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights**  
 > Yuhan Wu\*, Ruihan Gao\*, Yiyi Cai, Minchen Li, Nobuyuki Umetani (\*Equal contribution)
 
-**[Project Page](https://yoharol.github.io/EvolvingGaussianSubspace/)** | **[PokeRTrace Dataset](https://drive.google.com/drive/folders/1i8eJRHfBbFce9A62BIUmxCek6Dld9FmM)** | **[Demo Bundle](https://drive.google.com/uc?id=1y6jEYZSY1E2aYc5pkjK8ccOqeZ4IKs9G)**
+**[Project Page](https://yoharol.github.io/EvolvingGaussianSubspace/)** | **[arXiv](https://arxiv.org/abs/2612.14247)** | **[PDF](https://arxiv.org/pdf/2612.14247)** | **[PokeRTrace Dataset](https://drive.google.com/drive/folders/1i8eJRHfBbFce9A62BIUmxCek6Dld9FmM)** | **[Demo Bundle](https://drive.google.com/uc?id=1y6jEYZSY1E2aYc5pkjK8ccOqeZ4IKs9G)**
 
 This lightweight repository provides the core differentiable Gaussian Partition-of-Unity (PoU) subspace solver, residual Schur-complement Gauss–Newton kernel adaptation, frozen-subspace Newton–PCG equilibrium solver with exact adjoint sensitivity, and a complete end-to-end training/validation example on the **PokeRTrace** real-world dataset (`BrownSandwich`).
 
@@ -95,6 +95,19 @@ EvolvingGaussianSubspace/
 ├── pyproject.toml
 ├── requirements.txt
 └── LICENSE
+```
+
+## Citation
+
+```bibtex
+@misc{wu2026evolving,
+  title         = {Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights},
+  author        = {Wu, Yuhan and Gao, Ruihan and Cai, Yiyi and Li, Minchen and Umetani, Nobuyuki},
+  year          = {2026},
+  eprint        = {2612.14247},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.14247}
+}
 ```
 
 ## License
