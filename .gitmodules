@@ -1,0 +1,3 @@
+[submodule "external/PokeRTrace"]
+	path = external/PokeRTrace
+	url = https://github.com/RuihanGao/PokeRTrace_setup.git

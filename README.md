@@ -5,7 +5,7 @@ Official reference implementation for:
 > **Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights**  
 > Yuhan Wu\*, Ruihan Gao\*, Yiyi Cai, Minchen Li, Nobuyuki Umetani (\*Equal contribution)
 
-**[Project Page](https://yoharol.github.io/EvolvingGaussianSubspace/)** | **[arXiv](https://arxiv.org/abs/2612.14247)** | **[PDF](https://arxiv.org/pdf/2612.14247)** | **[PokeRTrace Dataset](https://drive.google.com/drive/folders/1i8eJRHfBbFce9A62BIUmxCek6Dld9FmM)** | **[Demo Bundle](https://drive.google.com/uc?id=1y6jEYZSY1E2aYc5pkjK8ccOqeZ4IKs9G)**
+**[Project Page](https://yoharol.github.io/EvolvingGaussianSubspace/)** | **[arXiv](https://arxiv.org/abs/2612.14247)** | **[PDF](https://arxiv.org/pdf/2612.14247)** | **[PokeRTrace Dataset](https://huggingface.co/datasets/Ruihan28/PokeRTrace)** | **[Capture Code](https://github.com/RuihanGao/PokeRTrace_setup)** | **[Demo Bundle](https://drive.google.com/uc?id=1y6jEYZSY1E2aYc5pkjK8ccOqeZ4IKs9G)**
 
 This lightweight repository provides the core differentiable Gaussian Partition-of-Unity (PoU) subspace solver, residual Schur-complement Gauss–Newton kernel adaptation, frozen-subspace Newton–PCG equilibrium solver with exact adjoint sensitivity, and a complete end-to-end training/validation example on the **PokeRTrace** real-world dataset (`BrownSandwich`).
 
@@ -31,7 +31,7 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-## Datasets (Google Drive)
+## Datasets
 
 ### 1. Preprocessed `BrownSandwich` Demo Bundle (~29.4 MiB)
 
@@ -47,7 +47,7 @@ python scripts/download_demo.py --dest data
 
 ### 2. Full PokeRTrace Real-World Dataset (~1.18 GiB, 8 Objects / 14 Takes)
 
-All raw synchronized multi-view videos, 3-axis force logs (`100 Hz`), tracked surface keypoints, CoTracker point tracks, calibrated cameras, and rest scans are hosted on Google Drive:
+The processed PokeRTrace release includes three-view rectified videos, recorder-aligned force/pose logs (9.163–9.349 Hz), surface tracks, calibrated cameras and indexed rest templates. Download individual takes from [Hugging Face](https://huggingface.co/datasets/Ruihan28/PokeRTrace), or use the original Google Drive distribution:
 
 - **Full Dataset Folder:** [PokeRTrace_Dataset (Google Drive)](https://drive.google.com/drive/folders/1i8eJRHfBbFce9A62BIUmxCek6Dld9FmM)
 
@@ -96,6 +96,18 @@ EvolvingGaussianSubspace/
 ├── requirements.txt
 └── LICENSE
 ```
+
+## Optional capture code and native data reader
+
+The `external/PokeRTrace` submodule pins the capture/processing source and CPU dataset reader. Initialize it when you want to inspect native captures or work with the acquisition pipeline (Git 2.30+):
+
+```bash
+git submodule update --init external/PokeRTrace
+python -m pip install './external/PokeRTrace[hub]'
+python scripts/download_pokertrace.py --take BrownSandwich/take1 --dest data/pokertrace
+```
+
+The downloader uses the exact dataset revision in [pokertrace_release.json](pokertrace_release.json). The existing BrownSandwich demo commands continue to use their preprocessed demo bundle. See [capture integration](docs/pokertrace_release.md) for the source and data versions.
 
 ## Citation
 

@@ -1,0 +1,13 @@
+{
+  "code_repository": "https://github.com/RuihanGao/PokeRTrace_setup",
+  "code_version": "0.1.0",
+  "code_commit": "28cd206f2bd6dad0bed82f16234788d2464e708f6a5277d59b487a80152818f9",
+  "code_object_format": "sha256",
+  "minimum_git_version": "2.30",
+  "dataset_repository": "Ruihan28/PokeRTrace",
+  "dataset_version": "1.0.1",
+  "dataset_revision": "28d5a7cc31a13ea7b4b67b449db2e9d0e0174c1d",
+  "dataset_tag": "v1.0.1",
+  "schema_version": "1.0.0",
+  "dependencies": "external/PokeRTrace/dependencies.lock.json"
+}
